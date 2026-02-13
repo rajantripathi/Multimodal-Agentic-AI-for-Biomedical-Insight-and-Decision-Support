@@ -1,0 +1,4 @@
+{"corpus_id":"P001","title":"Family History and Breast Cancer Risk","year":2020,"abstract":"Family history remains a strong non-genomic risk factor and should inform triage.","source":"LocalMockJournal"}
+{"corpus_id":"P002","title":"Imaging Texture Features in Benign vs Malignant Lesions","year":2019,"abstract":"Texture irregularity and border sharpness can separate benign and malignant patterns in controlled cohorts.","source":"LocalMockImaging"}
+{"corpus_id":"P003","title":"TP53 Alterations and Oncologic Progression","year":2021,"abstract":"Specific TP53 mutations may correlate with aggressive disease trajectories depending on context.","source":"LocalMockGenomics"}
+{"corpus_id":"P004","title":"Integrative Clinical Decision Support Requires Conflict Resolution","year":2022,"abstract":"Cross-modal disagreement handling is essential for trustworthy biomedical decision support.","source":"LocalMockSystems"}

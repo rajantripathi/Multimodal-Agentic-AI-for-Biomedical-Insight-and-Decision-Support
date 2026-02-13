@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-biomedical-prototype"
+version = "0.1.0"
+description = "Multimodal agentic biomedical prototype (research/competition, non-clinical)"
+requires-python = ">=3.9"
+dependencies = [
+  "langgraph",
+  "streamlit",
+  "chromadb",
+  "numpy",
+  "pandas",
+  "pydantic>=2.4,<3",
+  "typing-extensions",
+]
+
+[project.optional-dependencies]
+acceleration = ["faiss-cpu"]
+future_models = ["transformers"]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
