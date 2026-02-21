@@ -124,24 +124,29 @@ class GenomicsAgent(BaseAgent):
                 break
 
         if expr_col and gene_col:
-            top_row = df.sort_values(by=expr_col, ascending=False).iloc[0]
-            top_gene = str(top_row[gene_col])
-            top_value = float(top_row[expr_col])
-            findings.append(
-                Finding(
-                    claim=f"{claim_prefix}Top expressed gene signal: {top_gene}",
-                    score=0.74,
-                    rationale="Highest expression row identified in provided genomics CSV.",
-                    evidence=[
-                        EvidenceItem(
-                            type="feature",
-                            content=f"top_expression={top_gene}:{top_value}",
-                            source=effective_path,
-                            score=0.74,
-                        )
-                    ],
+            numeric_expr = pd.to_numeric(df[expr_col], errors="coerce")
+            ranked_df = df.assign(_expr_numeric=numeric_expr).dropna(subset=["_expr_numeric"])
+            if not ranked_df.empty:
+                top_row = ranked_df.sort_values(by="_expr_numeric", ascending=False).iloc[0]
+                top_gene = str(top_row[gene_col])
+                top_value = float(top_row["_expr_numeric"])
+                findings.append(
+                    Finding(
+                        claim=f"{claim_prefix}Top expressed gene signal: {top_gene}",
+                        score=0.74,
+                        rationale="Highest numeric expression row identified in provided genomics CSV.",
+                        evidence=[
+                            EvidenceItem(
+                                type="feature",
+                                content=f"top_expression={top_gene}:{top_value}",
+                                source=effective_path,
+                                score=0.74,
+                            )
+                        ],
+                    )
                 )
-            )
+            else:
+                limits.append("Expression column present but contains no numeric values.")
         else:
             limits.append("Could not find both gene/expression columns (accepted: gene|gene_symbol|symbol and expression|expr|value|tpm).")
 

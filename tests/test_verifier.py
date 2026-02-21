@@ -76,3 +76,37 @@ def test_verifier_missing_info_excludes_genomics_when_fallback_has_findings() ->
     }
     result = VerifierAgent().run(outputs)
     assert "Additional genomics evidence is needed." not in result.missing_info
+
+
+def test_contradiction_order_prioritizes_high_over_medium() -> None:
+    outputs = {
+        "vision": AgentOutput(
+            modality="vision",
+            findings=[_finding("Visual pattern suggests benign morphology", 0.7)],
+            confidence=0.7,
+            limits=[],
+            metadata={},
+        ),
+        "ehr": AgentOutput(
+            modality="ehr",
+            findings=[
+                _finding("Family history indicates elevated risk context", 0.82),
+                _finding("Clinical narrative indicates high-risk concern", 0.86),
+            ],
+            confidence=0.86,
+            limits=[],
+            metadata={},
+        ),
+        "genomics": AgentOutput(
+            modality="genomics",
+            findings=[_finding("No actionable mutation signal detected", 0.45)],
+            confidence=0.45,
+            limits=[],
+            metadata={},
+        ),
+        "literature": AgentOutput(modality="literature", findings=[], confidence=0.1, limits=[], metadata={}),
+    }
+    result = VerifierAgent().run(outputs)
+    assert len(result.contradictions) == 2
+    assert result.contradictions[0].severity == "high"
+    assert result.contradictions[1].severity == "medium"

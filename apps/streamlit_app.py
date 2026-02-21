@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -26,6 +27,15 @@ def _save_upload(uploaded_file, suffix: str) -> Optional[str]:
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
         tmp.write(uploaded_file.getbuffer())
         return tmp.name
+
+
+def _cleanup_temp_file(path: Optional[str]) -> None:
+    if not path:
+        return
+    try:
+        os.remove(path)
+    except OSError:
+        pass
 
 
 def _effective_genomics_path(metadata: dict) -> Optional[str]:
@@ -137,15 +147,21 @@ def main() -> None:
     genomics_file = st.file_uploader("Upload genomics CSV", type=["csv"])
 
     if st.button("Run Pipeline"):
+        image_path = _save_upload(image_file, ".jpg")
+        genomics_path = _save_upload(genomics_file, ".csv")
         case_input = CaseInput(
             case_id="streamlit_case",
             question=question,
-            image_path=_save_upload(image_file, ".jpg"),
+            image_path=image_path,
             clinical_text=clinical_note,
-            genomics_path=_save_upload(genomics_file, ".csv"),
+            genomics_path=genomics_path,
             metadata={"source": "streamlit"},
         )
-        payload = run_pipeline(case_input).model_dump()
+        try:
+            payload = run_pipeline(case_input).model_dump()
+        finally:
+            _cleanup_temp_file(image_path)
+            _cleanup_temp_file(genomics_path)
         genomics_meta = payload.get("audit_trail", {}).get("genomics", {}).get("metadata", {})
         contradictions = payload.get("contradictions", [])
         consensus = payload.get("consensus", [])

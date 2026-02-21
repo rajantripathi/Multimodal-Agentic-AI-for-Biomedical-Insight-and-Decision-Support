@@ -1,0 +1,15 @@
+[Unit]
+Description=Agentic Health Streamlit App
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/Users/WORK/Agentic_health
+EnvironmentFile=/Users/WORK/Agentic_health/.env
+ExecStart=/Users/WORK/Agentic_health/venv/bin/streamlit run apps/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

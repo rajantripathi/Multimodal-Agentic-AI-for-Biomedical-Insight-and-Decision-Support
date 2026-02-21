@@ -82,11 +82,26 @@ def run_pipeline(case_input: CaseInput) -> VerifierOutput:
         return run_pipeline_fallback(case_input)
 
 
+def _error_output(modality: str, error: Exception) -> AgentOutput:
+    return AgentOutput(
+        modality=modality,  # type: ignore[arg-type]
+        findings=[],
+        confidence=0.0,
+        limits=[f"{modality} agent failed: {error.__class__.__name__}"],
+        metadata={"error": str(error)},
+    )
+
+
 def run_pipeline_fallback(case_input: CaseInput) -> VerifierOutput:
-    outputs = {
-        "vision": VisionAgent().run(case_input),
-        "ehr": EHRAgent().run(case_input),
-        "genomics": GenomicsAgent().run(case_input),
-        "literature": LiteratureAgent().run(case_input),
-    }
+    outputs: Dict[str, AgentOutput] = {}
+    for modality, agent in [
+        ("vision", VisionAgent()),
+        ("ehr", EHRAgent()),
+        ("genomics", GenomicsAgent()),
+        ("literature", LiteratureAgent()),
+    ]:
+        try:
+            outputs[modality] = agent.run(case_input)
+        except Exception as exc:
+            outputs[modality] = _error_output(modality, exc)
     return VerifierAgent().run(outputs)

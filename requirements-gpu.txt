@@ -1,0 +1,9 @@
+# Install base dependencies first: pip install -r requirements.txt
+# Then install CUDA-matched torch/torchvision separately from PyTorch index URL.
+transformers
+accelerate
+datasets
+sentencepiece
+safetensors
+huggingface_hub
+sentence-transformers

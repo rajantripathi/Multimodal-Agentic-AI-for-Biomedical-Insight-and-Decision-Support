@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Dict, List
 
 
-def load_corpus(path: str = "sample_cases/literature_corpus/papers.jsonl") -> List[Dict[str, object]]:
+def load_corpus(path: str = "data/processed/papers.jsonl") -> List[Dict[str, object]]:
     docs: List[Dict[str, object]] = []
     corpus_path = Path(path)
     if not corpus_path.exists():
@@ -15,5 +15,8 @@ def load_corpus(path: str = "sample_cases/literature_corpus/papers.jsonl") -> Li
         line = line.strip()
         if not line:
             continue
-        docs.append(json.loads(line))
+        try:
+            docs.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
     return docs

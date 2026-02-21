@@ -35,4 +35,5 @@ def detect_contradictions(agent_outputs: Dict[str, AgentOutput]) -> List[Contrad
             )
         )
 
-    return sorted(contradictions, key=lambda c: (c.severity, c.a, c.b))
+    severity_rank = {"high": 0, "medium": 1, "low": 2}
+    return sorted(contradictions, key=lambda c: (severity_rank.get(c.severity, 99), c.a, c.b))

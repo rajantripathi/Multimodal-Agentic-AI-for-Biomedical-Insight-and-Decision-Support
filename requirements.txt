@@ -5,4 +5,5 @@ numpy
 pandas
 pydantic>=2.4,<3
 typing-extensions
+python-dotenv
 pytest

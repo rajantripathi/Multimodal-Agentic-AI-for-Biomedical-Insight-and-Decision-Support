@@ -57,3 +57,18 @@ def test_valid_uploaded_csv_does_not_use_fallback(tmp_path) -> None:
         not claim.startswith("Demo fallback genomics signal (not from uploaded file): ")
         for claim in claims
     )
+
+
+def test_non_numeric_expression_does_not_crash(tmp_path) -> None:
+    csv_path = tmp_path / "genomics_non_numeric.csv"
+    csv_path.write_text(
+        "gene,expression,mutation\nMYC,not_a_number,\nTP53,also_bad,R175H\n",
+        encoding="utf-8",
+    )
+    output = GenomicsAgent().run(_case(str(csv_path)))
+
+    claims = [f.claim for f in output.findings]
+    assert output.metadata["fallback_used"] is False
+    assert "Mutation signal detected" in claims
+    assert any("contains no numeric values" in lim for lim in output.limits)
+    assert not any(claim.startswith("Top expressed gene signal:") for claim in claims)

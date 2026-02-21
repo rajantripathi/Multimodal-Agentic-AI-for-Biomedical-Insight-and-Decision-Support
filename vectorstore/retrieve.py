@@ -5,6 +5,7 @@ import re
 from collections import Counter
 from typing import Dict, List
 
+from vectorstore.embedding_retrieve import EmbeddingRetriever
 from vectorstore.ingest import load_corpus
 
 
@@ -47,11 +48,7 @@ def _tfidf_scores(query: str, docs: List[Dict[str, object]]) -> List[Dict[str, o
     return scored
 
 
-def retrieve_top_k(query: str, k: int = 3, backend: str = "tfidf") -> List[Dict[str, object]]:
-    _ = backend
-    docs = load_corpus()
-    scored = _tfidf_scores(query=query, docs=docs)
-
+def _rank(scored: List[Dict[str, object]], k: int) -> List[Dict[str, object]]:
     ranked = sorted(
         scored,
         key=lambda item: (
@@ -60,3 +57,31 @@ def retrieve_top_k(query: str, k: int = 3, backend: str = "tfidf") -> List[Dict[
         ),
     )
     return ranked[:k]
+
+
+def retrieve_top_k(
+    query: str,
+    k: int = 3,
+    backend: str = "tfidf",
+    corpus_path: str = "sample_cases/literature_corpus/papers.jsonl",
+    model_id: str = "sentence-transformers/all-MiniLM-L6-v2",
+    embeddings_cache_path: str = "data/processed/lit_embeddings.npz",
+) -> List[Dict[str, object]]:
+    docs = load_corpus(path=corpus_path)
+    if not docs and corpus_path != "sample_cases/literature_corpus/papers.jsonl":
+        docs = load_corpus(path="sample_cases/literature_corpus/papers.jsonl")
+
+    if backend == "embedding":
+        try:
+            retriever = EmbeddingRetriever(model_id=model_id)
+            return retriever.retrieve(
+                query=query,
+                k=k,
+                corpus_path=corpus_path,
+                embeddings_cache_path=embeddings_cache_path,
+            )
+        except Exception:
+            pass
+
+    scored = _tfidf_scores(query=query, docs=docs)
+    return _rank(scored, k)

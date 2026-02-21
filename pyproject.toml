@@ -15,11 +15,20 @@ dependencies = [
   "pandas",
   "pydantic>=2.4,<3",
   "typing-extensions",
+  "python-dotenv",
 ]
 
 [project.optional-dependencies]
 acceleration = ["faiss-cpu"]
-future_models = ["transformers"]
+future_models = [
+  "transformers",
+  "accelerate",
+  "datasets",
+  "sentencepiece",
+  "safetensors",
+  "huggingface_hub",
+  "sentence-transformers",
+]
 dev = ["pytest", "ruff"]
 
 [tool.ruff]
