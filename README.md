@@ -6,6 +6,21 @@ This project is a research/competition prototype only and is not for clinical di
 ## What This Is
 This repository provides a local, offline-capable prototype for multimodal biomedical insight generation using isolated modality agents and a verifier layer.
 
+It demonstrates an enterprise-relevant orchestration pattern for biomedical AI: keep modality-specific agents isolated, validate their outputs with a verifier, enforce schemas, and return auditable JSON rather than unstructured free text.
+
+## Enterprise Relevance
+
+- Isolated modality agents for vision, EHR, genomics, and literature evidence
+- Verifier layer that is the only consumer of agent outputs
+- Strict Pydantic schemas for predictable downstream integration
+- Local/offline execution path for privacy-sensitive biomedical workflows
+- Literature retrieval constrained to a local corpus to reduce unsupported citations
+- Smoke tests and deployment scripts for reproducible execution
+
+## Scope
+
+This is not a completed clinical product or validated diagnostic model. It is a research prototype for multimodal agent orchestration and auditability. For a completed benchmark with stronger reported metrics, see [`Breast-Cancer-Multimodal-AI`](https://github.com/rajantripathi/Breast-Cancer-Multimodal-AI).
+
 ## Architecture
 ```
 Case Input
