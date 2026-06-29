@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark, or dataset in your research, please cite it as below."
+title: "Multimodal Agentic AI for Biomedical Insight and Decision Support"
+abstract: >
+  Offline-capable prototype for multimodal biomedical insight generation using isolated modality agents.
+authors:
+  - family-names: "Tripathi"
+    given-names: "Rajan Prasad"
+    email: "rajan.tripathi@aut-edu.uz"
+    affiliation: "AUT AI2 Lab / Bikal Tech Transfer, Tashkent, Uzbekistan"
+type: software
+version: "0.1.0"
+date-released: "2026-06-29"
+license: "Apache-2.0"
+repository-code: "https://github.com/rajantripathi/Multimodal-Agentic-AI-for-Biomedical-Insight-and-Decision-Support"
+keywords:
+  - "multimodal-ai"
+  - "multi-agent"
+  - "biomedical"
+  - "agentic-ai"
+  - "pydantic"
+  - "verifier"
+  - "offline-ai"

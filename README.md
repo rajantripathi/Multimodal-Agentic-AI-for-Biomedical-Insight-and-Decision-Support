@@ -1,5 +1,18 @@
 # Multimodal Agentic AI for Biomedical Insight and Decision Support
 
+<!-- badges-start -->
+![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.10-blue.svg)
+![Last Commit](https://img.shields.io/github/last-commit/rajantripathi/Multimodal-Agentic-AI-for-Biomedical-Insight-and-Decision-Support)
+![Stars](https://img.shields.io/github/stars/rajantripathi/Multimodal-Agentic-AI-for-Biomedical-Insight-and-Decision-Support?style=social)
+![Issues](https://img.shields.io/github/issues/rajantripathi/Multimodal-Agentic-AI-for-Biomedical-Insight-and-Decision-Support)
+![Code Style: ruff](https://img.shields.io/badge/code%20style-ruff-261230.svg)
+![multi-agent](https://img.shields.io/badge/multi--agent-informational.svg)
+![biomedical](https://img.shields.io/badge/biomedical-informational.svg)
+![agentic-ai](https://img.shields.io/badge/agentic--ai-informational.svg)
+<!-- badges-end -->
+
+
 ## Disclaimer
 This project is a research/competition prototype only and is not for clinical diagnosis, treatment, or medical decision-making.
 
